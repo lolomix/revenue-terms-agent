@@ -3,6 +3,7 @@
   "prepared_date_utc": "2026-06-01",
   "project": "Revenue Terms Agent",
   "repository": "https://github.com/lolomix/revenue-terms-agent",
+  "project_demo_url": "https://lolomix.github.io/revenue-terms-agent/",
   "base_asset": "Contract Revenue Radar audit engine",
   "official_url": "https://rapid-agent.devpost.com/",
   "deadline": "2026-06-11 14:00 PDT",

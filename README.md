@@ -12,6 +12,7 @@ It wraps the proven Contract Revenue Radar audit engine as a hosted `/audit` too
 - Recommended partner track: MongoDB MCP
 - Alternate partner track: Elastic MCP
 - Public repo URL: https://github.com/lolomix/revenue-terms-agent
+- Project demo URL: https://lolomix.github.io/revenue-terms-agent/
 
 ## What It Does
 
@@ -30,6 +31,7 @@ src/contract_radar/        Audit engine, agent brief builder, memory prototype
 scripts/                   Local API server, CLI demo, MCP-style stdio tool
 samples/                   Redacted sample contracts, API request, memory data
 tests/                     Unit tests for audit, memory, and MCP outputs
+docs/                      GitHub Pages project demo
 openapi/                   Agent Builder OpenAPI tool schema
 agent_builder/             System instructions and MongoDB MCP memory schema
 deploy/                    Cloud Run Dockerfile, deploy script, smoke test

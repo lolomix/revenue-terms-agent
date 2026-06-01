@@ -41,7 +41,7 @@
 
 ## Submission
 
-- [ ] Hosted project URL.
+- [x] Hosted project URL: https://lolomix.github.io/revenue-terms-agent/.
 - [x] Public GitHub repo live: https://github.com/lolomix/revenue-terms-agent.
 - [x] Open-source license visible.
 - [x] GitHub Actions CI passing.
