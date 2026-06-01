@@ -36,11 +36,6 @@ TOOL_SCHEMA = {
                 "description": "Optional display filename for report citations.",
                 "default": "submitted_contract.md",
             },
-            "no_qdrant": {
-                "type": "boolean",
-                "description": "Use the built-in local fallback instead of Qdrant local-memory mode.",
-                "default": False,
-            },
         },
         "required": ["text"],
     },
@@ -62,7 +57,7 @@ def finding_to_dict(finding: AuditFinding) -> dict[str, Any]:
     }
 
 
-def audit_contract_text(text: str, filename: str = "submitted_contract.md", no_qdrant: bool = False) -> dict[str, Any]:
+def audit_contract_text(text: str, filename: str = "submitted_contract.md") -> dict[str, Any]:
     text = text.strip()
     if not text:
         raise ValueError("text is required")
@@ -72,7 +67,7 @@ def audit_contract_text(text: str, filename: str = "submitted_contract.md", no_q
         path = Path(tmpdir) / safe_name
         path.write_text(text, encoding="utf-8")
 
-        radar = ContractRadar(prefer_qdrant=not no_qdrant)
+        radar = ContractRadar()
         report = radar.audit_paths([path])
         brief = build_agent_brief(report)
         return {
@@ -128,7 +123,6 @@ def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
             result = audit_contract_text(
                 text=str(arguments.get("text", "")),
                 filename=str(arguments.get("filename", "submitted_contract.md")),
-                no_qdrant=bool(arguments.get("no_qdrant", False)),
             )
             return {
                 "jsonrpc": "2.0",

@@ -39,7 +39,6 @@ Input:
 
 - `text`
 - `filename`
-- `no_qdrant`
 
 Output:
 

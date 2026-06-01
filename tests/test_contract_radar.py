@@ -1,5 +1,4 @@
 from pathlib import Path
-import importlib.util
 import sys
 import unittest
 
@@ -24,7 +23,7 @@ FIXTURES = Path(__file__).resolve().parents[1] / "samples"
 
 class ContractRadarTests(unittest.TestCase):
     def test_audit_finds_revenue_risks_with_fallback_backend(self):
-        radar = ContractRadar(prefer_qdrant=False)
+        radar = ContractRadar()
         report = radar.audit_paths([FIXTURES / "acme_services_agreement.md"])
 
         risk_types = {finding.risk_type for finding in report.findings}
@@ -33,7 +32,7 @@ class ContractRadarTests(unittest.TestCase):
         self.assertGreaterEqual(report.risk_score, 50)
 
     def test_new_risk_detectors_ip_and_renewal_fee_on_new_samples(self):
-        radar = ContractRadar(prefer_qdrant=False)
+        radar = ContractRadar()
         saas = radar.audit_paths([FIXTURES / "saas_msa_example.md"])
         msp = radar.audit_paths([FIXTURES / "msp_retainer_agreement.md"])
 
@@ -49,25 +48,14 @@ class ContractRadarTests(unittest.TestCase):
         self.assertGreaterEqual(msp.risk_score, 60)
 
     def test_cleaner_terms_score_lower_than_risky_terms(self):
-        radar = ContractRadar(prefer_qdrant=False)
+        radar = ContractRadar()
         risky = radar.audit_paths([FIXTURES / "acme_services_agreement.md"])
         cleaner = radar.audit_paths([FIXTURES / "better_terms_agreement.md"])
 
         self.assertGreater(risky.risk_score, cleaner.risk_score)
 
-
-    def test_qdrant_backend_runs_when_dependency_available(self):
-        if importlib.util.find_spec("qdrant_client") is None:
-            self.skipTest("qdrant-client is not installed")
-
-        radar = ContractRadar(prefer_qdrant=True)
-        report = radar.audit_paths([FIXTURES / "acme_services_agreement.md"])
-
-        self.assertEqual(report.backend, "qdrant-local-memory")
-        self.assertGreaterEqual(report.risk_score, 50)
-
     def test_markdown_report_contains_actions_and_sources(self):
-        radar = ContractRadar(prefer_qdrant=False)
+        radar = ContractRadar()
         report = radar.audit_paths([FIXTURES / "acme_services_agreement.md"])
         markdown = render_markdown(report)
 
@@ -77,7 +65,7 @@ class ContractRadarTests(unittest.TestCase):
         self.assertIn("Priority Actions", markdown)
 
     def test_agent_brief_contains_fallback_positions(self):
-        radar = ContractRadar(prefer_qdrant=False)
+        radar = ContractRadar()
         report = radar.audit_paths([FIXTURES / "acme_services_agreement.md"])
         brief = build_agent_brief(report)
         markdown = render_agent_brief(brief)
@@ -88,7 +76,7 @@ class ContractRadarTests(unittest.TestCase):
         self.assertGreater(len(brief.fallback_positions), 0)
 
     def test_memory_agent_recalls_active_segment_memories(self):
-        radar = ContractRadar(prefer_qdrant=False)
+        radar = ContractRadar()
         report = radar.audit_paths([FIXTURES / "saas_msa_example.md"])
         memories = load_memories(FIXTURES / "clause_memory.json")
 
@@ -101,7 +89,7 @@ class ContractRadarTests(unittest.TestCase):
         self.assertNotIn("inactive_refund_full_credit", memory_ids)
 
     def test_memory_agent_report_contains_recalled_fallback(self):
-        radar = ContractRadar(prefer_qdrant=False)
+        radar = ContractRadar()
         report = radar.audit_paths([FIXTURES / "saas_msa_example.md"])
         memories = load_memories(FIXTURES / "clause_memory.json")
         result = build_memory_agent_result(report, memories, segment="SaaS implementation")
@@ -122,7 +110,6 @@ class ContractRadarTests(unittest.TestCase):
                 "arguments": {
                     "text": "Payment is Net 90 after acceptance and may be withheld.",
                     "filename": "sample.md",
-                    "no_qdrant": True,
                 },
             },
         }

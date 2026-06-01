@@ -2,7 +2,7 @@
 
 Revenue Terms Agent is a Google Cloud Agent Builder submission package for contract revenue-risk review.
 
-It wraps the proven Contract Revenue Radar audit engine as a hosted `/audit` tool, then uses Gemini/Agent Builder plus a partner MCP memory layer to retrieve and save approved fallback positions for redacted SOWs, MSAs, order forms, implementation agreements, and managed-services templates.
+It exposes a hosted `/audit` tool, then uses Gemini/Agent Builder plus a partner MCP memory layer to retrieve and save approved fallback positions for redacted SOWs, MSAs, order forms, implementation agreements, and managed-services templates.
 
 ## Competition Target
 
@@ -47,7 +47,7 @@ BUILD_CHECKLIST.md         Remaining implementation gates
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-pip install -e ".[qdrant]"
+pip install -e .
 python -m unittest discover -s tests
 ```
 

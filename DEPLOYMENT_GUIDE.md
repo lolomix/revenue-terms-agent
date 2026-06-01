@@ -10,7 +10,7 @@ From the repo root:
 cd /home/ubuntu/revenue_5000/revenue-terms-agent
 python -m venv .venv
 . .venv/bin/activate
-pip install -e ".[qdrant]"
+pip install -e .
 python -m unittest discover -s tests
 python scripts/serve_agent_api.py --host 127.0.0.1 --port 8765
 ```

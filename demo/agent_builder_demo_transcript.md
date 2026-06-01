@@ -21,7 +21,6 @@ I will audit the redacted SOW for revenue-risk clauses, retrieve approved fallba
   "tool": "auditContractRevenueTerms",
   "arguments": {
     "filename": "saas_msa_example.md",
-    "no_qdrant": false,
     "text": "<redacted SaaS implementation SOW excerpt>"
   }
 }

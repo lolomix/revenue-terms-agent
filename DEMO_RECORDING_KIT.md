@@ -16,7 +16,7 @@ From the repo root:
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-pip install -e ".[qdrant]"
+pip install -e .
 bash scripts/prepare_demo_recording.sh
 ```
 

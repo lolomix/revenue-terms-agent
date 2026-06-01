@@ -60,10 +60,6 @@ components:
         filename:
           type: string
           default: submitted_contract.md
-        no_qdrant:
-          type: boolean
-          default: false
-          description: Use deterministic fallback instead of Qdrant local-memory mode.
     AuditResponse:
       type: object
       properties:

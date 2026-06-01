@@ -113,8 +113,8 @@ def render_agent_brief(brief: AgentBrief) -> str:
     return "\n".join(lines).strip() + "\n"
 
 
-def run_agent_workflow(paths: list[Path], prefer_qdrant: bool = True) -> tuple[AuditReport, AgentBrief]:
-    radar = ContractRadar(prefer_qdrant=prefer_qdrant)
+def run_agent_workflow(paths: list[Path]) -> tuple[AuditReport, AgentBrief]:
+    radar = ContractRadar()
     report = radar.audit_paths(paths)
     return report, build_agent_brief(report)
 
@@ -135,4 +135,3 @@ def _question_for(finding: AuditFinding) -> str:
     if finding.risk_type == "renewal_fee_trap":
         return f"Can {finding.source} / {finding.heading} add explicit renewal election and price caps instead of auto-escalation?"
     return f"Who owns the business decision for {finding.source} / {finding.heading}?"
-

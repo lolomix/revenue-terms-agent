@@ -22,11 +22,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="Write a Markdown report to this path. Defaults to stdout.",
     )
     parser.add_argument(
-        "--no-qdrant",
-        action="store_true",
-        help="Use the built-in local vector fallback instead of Qdrant local mode.",
-    )
-    parser.add_argument(
         "--limit-per-risk",
         type=int,
         default=2,
@@ -59,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     if missing:
         parser.error(f"Missing contract file(s): {', '.join(missing)}")
 
-    radar = ContractRadar(prefer_qdrant=not args.no_qdrant)
+    radar = ContractRadar()
     report = radar.audit_paths(paths, limit_per_risk=args.limit_per_risk)
 
     # Primary output (md always available)

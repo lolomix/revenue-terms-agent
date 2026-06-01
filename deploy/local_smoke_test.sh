@@ -9,7 +9,6 @@ curl -s "${API_URL}/audit" \
   -H "Content-Type: application/json" \
   -d '{
     "filename": "sample_sow.md",
-    "text": "Payment is Net 90 after customer acceptance. Customer may request unlimited revisions and terminate for convenience on 30 days notice.",
-    "no_qdrant": true
+    "text": "Payment is Net 90 after customer acceptance. Customer may request unlimited revisions and terminate for convenience on 30 days notice."
   }'
 echo

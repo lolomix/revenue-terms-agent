@@ -35,7 +35,7 @@ def finding_to_dict(finding: AuditFinding) -> dict[str, Any]:
 
 
 class AgentHandler(BaseHTTPRequestHandler):
-    server_version = "ContractRevenueRadar/0.1"
+    server_version = "RevenueTermsAgent/0.1"
 
     def do_GET(self) -> None:
         if self.path == "/health":
@@ -63,7 +63,7 @@ class AgentHandler(BaseHTTPRequestHandler):
                 "service": "Revenue Terms Agent Audit API",
                 "features": [
                     "7 revenue risk detectors (payment, renewal, scope, credits, security, IP ownership, auto-renewal fees)",
-                    "Qdrant local-memory + robust local-hash fallback with improved keyword+phrase boosting",
+                    "Local hash-vector audit index with improved keyword+phrase boosting",
                     "Structured findings + Agent Brief with fallback positions and ops checklist",
                     "Markdown and professional DOCX export (optional python-docx)",
                     "MCP stdio tool compatible (scripts/mcp_contract_radar.py)"
@@ -72,7 +72,7 @@ class AgentHandler(BaseHTTPRequestHandler):
                     "GET /health": "liveness",
                     "GET /risk-classes": "list current detectors + export capability flag",
                     "GET /capabilities": "this document",
-                    "POST /audit": "primary: {text, filename?, no_qdrant?} -> full report + brief"
+                    "POST /audit": "primary: {text, filename?} -> full report + brief"
                 },
                 "submission_ready_assets": "OpenAPI schema, Agent Builder instructions, MongoDB MCP memory schema, Cloud Run Dockerfile, local smoke test, and Devpost draft"
             })
@@ -84,7 +84,7 @@ class AgentHandler(BaseHTTPRequestHandler):
                     "GET /health": "health check",
                     "GET /risk-classes": "current revenue risk detectors (new May 30)",
                     "GET /capabilities": "feature and endpoint summary",
-                    "POST /audit": "JSON body with text, filename, no_qdrant. Returns findings, agent_brief, markdown_report.",
+                    "POST /audit": "JSON body with text and optional filename. Returns findings, agent_brief, markdown_report.",
                 },
                 "hint": "See AGENT_API.md and samples/api_request.json. New risk classes added during final submission prep.",
             }
@@ -102,8 +102,7 @@ class AgentHandler(BaseHTTPRequestHandler):
                 self.write_json({"error": "missing non-empty text"}, status=400)
                 return
             filename = str(payload.get("filename", "submitted_contract.md"))
-            no_qdrant = bool(payload.get("no_qdrant", False))
-            response = audit_text(text, filename=filename, prefer_qdrant=not no_qdrant)
+            response = audit_text(text, filename=filename)
             self.write_json(response)
         except Exception as exc:  # pragma: no cover - defensive server boundary
             self.write_json({"error": str(exc)}, status=500)
@@ -126,12 +125,12 @@ class AgentHandler(BaseHTTPRequestHandler):
         sys.stderr.write("%s - %s\n" % (self.address_string(), format % args))
 
 
-def audit_text(text: str, filename: str, prefer_qdrant: bool = True) -> dict[str, Any]:
+def audit_text(text: str, filename: str) -> dict[str, Any]:
     with tempfile.TemporaryDirectory() as tmpdir:
         safe_name = Path(filename).name or "submitted_contract.md"
         path = Path(tmpdir) / safe_name
         path.write_text(text, encoding="utf-8")
-        radar = ContractRadar(prefer_qdrant=prefer_qdrant)
+        radar = ContractRadar()
         report = radar.audit_paths([path])
         brief = build_agent_brief(report)
         return {

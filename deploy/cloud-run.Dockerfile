@@ -11,7 +11,7 @@ COPY src ./src
 COPY scripts ./scripts
 COPY samples ./samples
 
-RUN pip install --no-cache-dir -e ".[qdrant]"
+RUN pip install --no-cache-dir -e .
 
 EXPOSE 8080
 

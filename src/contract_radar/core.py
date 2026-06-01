@@ -218,8 +218,8 @@ class AuditReport:
 class ContractRadar:
     """Finds contract clauses likely to affect revenue collection and retention."""
 
-    def __init__(self, prefer_qdrant: bool = True) -> None:
-        self._backend = _build_backend(prefer_qdrant)
+    def __init__(self) -> None:
+        self._backend = _build_backend()
 
     @property
     def backend_name(self) -> str:
@@ -409,7 +409,7 @@ def _cosine(left: Sequence[float], right: Sequence[float]) -> float:
 
 
 class _MemoryBackend:
-    name = "local-hash-vector-fallback"
+    name = "local-hash-vector-index"
 
     def __init__(self) -> None:
         self._rows: list[tuple[ContractSection, list[float]]] = []
@@ -426,58 +426,8 @@ class _MemoryBackend:
         return sorted(scored, key=lambda row: row[1], reverse=True)[:limit]
 
 
-class _QdrantBackend:
-    name = "qdrant-local-memory"
-
-    def __init__(self) -> None:
-        from qdrant_client import QdrantClient, models
-
-        self._client = QdrantClient(":memory:")
-        self._models = models
-        self._collection = "contract_revenue_radar"
-        self._sections: dict[int, ContractSection] = {}
-
-    def index(self, sections: Sequence[ContractSection]) -> None:
-        models = self._models
-        self._sections = {idx: section for idx, section in enumerate(sections)}
-        if self._client.collection_exists(self._collection):
-            self._client.delete_collection(self._collection)
-        self._client.create_collection(
-            collection_name=self._collection,
-            vectors_config=models.VectorParams(size=96, distance=models.Distance.COSINE),
-        )
-        points = [
-            models.PointStruct(
-                id=idx,
-                vector=_hash_embedding(section.text),
-                payload={
-                    "source": section.source,
-                    "heading": section.heading,
-                    "text": section.text,
-                },
-            )
-            for idx, section in self._sections.items()
-        ]
-        if points:
-            self._client.upsert(self._collection, points=points, wait=True)
-
-    def search(self, query: str, limit: int) -> list[tuple[ContractSection, float]]:
-        query_vector = _hash_embedding(query)
-        result = self._client.query_points(
-            collection_name=self._collection,
-            query=query_vector,
-            limit=limit,
-            with_payload=True,
-        ).points
-        rows: list[tuple[ContractSection, float]] = []
-        for point in result:
-            section = self._sections[int(point.id)]
-            rows.append((section, float(point.score) + _keyword_boost(query, section.text)))
-        return rows
-
-
 def _keyword_boost(query: str, text: str) -> float:
-    """Improved keyword boost for better UX in fallback + Qdrant hybrid scoring.
+    """Improved keyword boost for better UX in local vector scoring.
 
     - Term overlap with length normalization
     - Bonus for exact multi-word phrase hits (e.g. "net 90", "work made for hire")
@@ -511,10 +461,5 @@ def _keyword_boost(query: str, text: str) -> float:
     return max(0.0, total - length_penalty)
 
 
-def _build_backend(prefer_qdrant: bool):
-    if prefer_qdrant:
-        try:
-            return _QdrantBackend()
-        except Exception:
-            pass
+def _build_backend():
     return _MemoryBackend()

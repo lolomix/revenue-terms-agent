@@ -39,7 +39,6 @@ curl -fsS "${API_URL}/audit" \
 "$PYTHON" scripts/memory_agent_demo.py samples/saas_msa_example.md \
   --memory samples/clause_memory.json \
   --segment "SaaS implementation" \
-  --no-qdrant \
   -o "${OUT}/memory_agent_report.md"
 
 "$PYTHON" - <<'PY'

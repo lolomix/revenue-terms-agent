@@ -30,7 +30,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="JSON file containing approved clause memories.",
     )
     parser.add_argument("--segment", default="", help="Optional business segment for memory matching.")
-    parser.add_argument("--no-qdrant", action="store_true", help="Use deterministic fallback instead of Qdrant.")
     parser.add_argument("-o", "--output", type=Path, help="Write MemoryAgent report to this path.")
     return parser
 
@@ -43,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     if missing:
         parser.error(f"Missing file(s): {', '.join(missing)}")
 
-    radar = ContractRadar(prefer_qdrant=not args.no_qdrant)
+    radar = ContractRadar()
     report = radar.audit_paths(args.contracts)
     memories = load_memories(args.memory)
     result = build_memory_agent_result(report, memories, segment=args.segment)

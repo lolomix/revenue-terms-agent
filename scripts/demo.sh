@@ -8,7 +8,7 @@ mkdir -p examples/reports
 if [[ -x ".venv/bin/contract-radar" ]]; then
   .venv/bin/contract-radar samples/acme_services_agreement.md -o examples/reports/revenue_terms_agent_report.md
 else
-  PYTHONPATH=src python3 -m contract_radar.cli --no-qdrant samples/acme_services_agreement.md -o examples/reports/demo_report.md
+  PYTHONPATH=src python3 -m contract_radar.cli samples/acme_services_agreement.md -o examples/reports/demo_report.md
 fi
 
 REPORT="examples/reports/revenue_terms_agent_report.md"
