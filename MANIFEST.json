@@ -15,10 +15,11 @@
     "Build agent in Google Cloud Agent Builder",
     "Integrate selected partner MCP server",
     "Host project URL",
-    "Deploy hosted Cloud Run URL",
     "Record demo video",
     "Submit Devpost form"
   ],
+  "public_repo_status": "live",
+  "ci_status": "passing",
   "local_files_added_june_1": [
     "DEPLOYMENT_GUIDE.md",
     "openapi/revenue_terms_agent_openapi.yaml",

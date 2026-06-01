@@ -20,7 +20,7 @@
 - [x] Create Cloud Run deployment script.
 - [ ] Host Revenue Terms Agent `/audit` endpoint.
 - [x] Test sample request locally through existing API.
-- [ ] Confirm output includes findings and agent brief.
+- [x] Confirm output includes findings and agent brief.
 
 ## Partner MCP
 
@@ -42,7 +42,8 @@
 ## Submission
 
 - [ ] Hosted project URL.
-- [x] Public GitHub repo package prepared.
+- [x] Public GitHub repo live: https://github.com/lolomix/revenue-terms-agent.
 - [x] Open-source license visible.
+- [x] GitHub Actions CI passing.
 - [ ] Demo video URL.
 - [ ] Devpost answers pasted from `DEVPOST_ANSWERS.md`.
