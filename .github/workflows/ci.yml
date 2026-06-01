@@ -17,10 +17,11 @@ jobs:
       - name: Unit tests
         run: python -m unittest discover -s tests
       - name: OpenAPI syntax smoke test
-        run: python - <<'PY'
-from pathlib import Path
-text = Path("openapi/revenue_terms_agent_openapi.yaml").read_text(encoding="utf-8")
-for required in ("openapi: 3.0.3", "operationId: auditContractRevenueTerms", "YOUR_CLOUD_RUN_URL"):
-    assert required in text, required
-print("openapi smoke ok")
-PY
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          text = Path("openapi/revenue_terms_agent_openapi.yaml").read_text(encoding="utf-8")
+          for required in ("openapi: 3.0.3", "operationId: auditContractRevenueTerms", "YOUR_CLOUD_RUN_URL"):
+              assert required in text, required
+          print("openapi smoke ok")
+          PY
