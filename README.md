@@ -38,6 +38,7 @@ deploy/                    Cloud Run Dockerfile, deploy script, smoke test
 ARCHITECTURE.md            Agent + tool + partner MCP architecture
 DEVPOST_ANSWERS.md         Copy-ready submission draft
 VIDEO_SCRIPT_3_MIN.md      Demo recording plan
+DEMO_RECORDING_KIT.md      Reproducible recording commands and storyboard
 BUILD_CHECKLIST.md         Remaining implementation gates
 ```
 
@@ -62,6 +63,12 @@ In another terminal:
 bash deploy/local_smoke_test.sh
 ```
 
+Prepare demo recording outputs:
+
+```bash
+bash scripts/prepare_demo_recording.sh
+```
+
 ## Agent Builder Setup
 
 1. Deploy the audit API to Cloud Run:
@@ -74,7 +81,7 @@ PROJECT_ID=your-google-cloud-project REGION=us-central1 bash deploy/deploy_cloud
 3. Import the OpenAPI file as an Agent Builder tool.
 4. Use `agent_builder/SYSTEM_INSTRUCTIONS.md` as the agent instruction block.
 5. Configure the selected partner MCP server, ideally MongoDB MCP using `agent_builder/MONGODB_MCP_MEMORY_SCHEMA.md`.
-6. Record the demo with `VIDEO_SCRIPT_3_MIN.md`.
+6. Record the demo with `DEMO_RECORDING_KIT.md` and `VIDEO_SCRIPT_3_MIN.md`.
 
 ## Current Status
 

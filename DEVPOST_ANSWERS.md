@@ -71,7 +71,7 @@ https://github.com/lolomix/revenue-terms-agent
 
 ## Demo Video
 
-Use `VIDEO_SCRIPT_3_MIN.md`.
+Use `DEMO_RECORDING_KIT.md` and `VIDEO_SCRIPT_3_MIN.md`.
 
 ## Impact
 

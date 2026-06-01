@@ -32,11 +32,12 @@
 ## Demo
 
 - [ ] Use sample contract.
-- [ ] Show Gemini/Agent Builder agent planning steps.
-- [ ] Show audit tool call.
-- [ ] Show partner MCP retrieval.
-- [ ] Show human approval prompt.
-- [ ] Show saved fallback preference.
+- [x] Prepare local recording kit and reproducible demo outputs.
+- [x] Prepare transcript for Gemini/Agent Builder agent planning steps.
+- [x] Prepare audit tool call evidence.
+- [x] Prepare partner MCP retrieval evidence.
+- [x] Prepare human approval prompt and saved fallback example.
+- [ ] Record final video with actual hosted/Agent Builder screens.
 - [ ] Keep video near 3 minutes.
 
 ## Submission

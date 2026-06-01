@@ -1,0 +1,58 @@
+{
+  "audit_runs": [
+    {
+      "audit_run_id": "audit_demo_001",
+      "team": "implementation",
+      "contract_type": "SOW",
+      "risk_score": 92,
+      "risk_types": ["payment_delay", "ip_ownership", "renewal_fee_trap"],
+      "created_at": "2026-06-01T00:00:00Z",
+      "source": "Revenue Terms Agent demo"
+    }
+  ],
+  "fallback_positions": [
+    {
+      "memory_id": "payment_delay_saas_net15",
+      "risk_type": "payment_delay",
+      "applies_to_segment": "SaaS implementation",
+      "approved_fallback": "For SaaS implementation work, use Net 15 from invoice date with deemed acceptance after 5 business days.",
+      "approver_role": "Finance Director",
+      "active": true,
+      "created_at": "2026-05-31T00:00:00Z",
+      "expires_at": "2026-12-31",
+      "source_decision": "Approved fallback from standard SaaS MSA markup"
+    },
+    {
+      "memory_id": "ip_ownership_background_ip",
+      "risk_type": "ip_ownership",
+      "applies_to_segment": "",
+      "approved_fallback": "Vendor retains all pre-existing IP, tools, frameworks, templates, methods, and reusable components; customer receives a limited license to project deliverables.",
+      "approver_role": "Legal Operations",
+      "active": true,
+      "created_at": "2026-05-31T00:00:00Z",
+      "source_decision": "Standard professional-services fallback"
+    },
+    {
+      "memory_id": "renewal_fee_cap_3pct",
+      "risk_type": "renewal_fee_trap",
+      "applies_to_segment": "",
+      "approved_fallback": "Renewal requires written election and any annual increase is capped at the lesser of CPI or 3%.",
+      "approver_role": "Revenue Operations",
+      "active": true,
+      "created_at": "2026-05-31T00:00:00Z",
+      "expires_at": "2026-12-31",
+      "source_decision": "Approved renewal clause playbook"
+    }
+  ],
+  "reviewer_decisions": [
+    {
+      "decision_id": "decision_demo_001",
+      "audit_run_id": "audit_demo_001",
+      "risk_type": "payment_delay",
+      "decision": "approved fallback",
+      "approved_by_role": "Revenue Operations",
+      "created_at": "2026-06-01T00:00:00Z",
+      "memory_id": "payment_delay_saas_net15"
+    }
+  ]
+}
