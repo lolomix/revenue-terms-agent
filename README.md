@@ -8,7 +8,6 @@ It exposes a hosted `/audit` tool, then uses Gemini/Agent Builder plus a partner
 
 - Hackathon: Google Cloud Rapid Agent Hackathon
 - Official page: https://rapid-agent.devpost.com/
-- Target prize: $5,000 partner-track first prize
 - Recommended partner track: MongoDB MCP
 - Alternate partner track: Elastic MCP
 - Public repo URL: https://github.com/lolomix/revenue-terms-agent

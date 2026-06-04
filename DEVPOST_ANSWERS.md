@@ -19,7 +19,7 @@ Revenue Terms Agent is a Gemini-powered agent for implementation firms, RevOps t
 The agent:
 
 1. Accepts redacted contract text.
-2. Calls Contract Revenue Radar to identify payment, acceptance, scope, renewal, credit/refund, IP, fee escalation, and security/data risks.
+2. Calls the Revenue Terms audit tool to identify payment, acceptance, scope, renewal, credit/refund, IP, fee escalation, and security/data risks.
 3. Uses a partner MCP-backed memory/search layer to retrieve prior approved fallback positions and reviewer decisions.
 4. Produces a business-risk report, priority questions, fallback positions, and a sales/ops checklist.
 5. Keeps the user in control by asking for approval before saving new fallback preferences or routing next steps.
@@ -34,7 +34,7 @@ Professional-services teams often discover bad terms after the customer has alre
 
 - Gemini: reasoning, planning, summarizing findings, and generating fallback explanations.
 - Google Cloud Agent Builder: agent orchestration and tool use.
-- Hosted endpoint: wraps Contract Revenue Radar `/audit`.
+- Hosted endpoint: wraps Revenue Terms Agent `/audit`.
 - Optional Cloud Run: hosts the audit API.
 - Optional Cloud Storage: stores approved redacted samples and reports.
 

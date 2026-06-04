@@ -7,7 +7,6 @@ This repository turns the Revenue Terms Agent audit API into the hosted tool for
 From the repo root:
 
 ```bash
-cd /home/ubuntu/revenue_5000/revenue-terms-agent
 python -m venv .venv
 . .venv/bin/activate
 pip install -e .
@@ -18,7 +17,6 @@ python scripts/serve_agent_api.py --host 127.0.0.1 --port 8765
 In another terminal:
 
 ```bash
-cd /home/ubuntu/revenue_5000/revenue-terms-agent
 bash deploy/local_smoke_test.sh
 ```
 
@@ -34,7 +32,6 @@ Prerequisites:
 Deploy:
 
 ```bash
-cd /home/ubuntu/revenue_5000/revenue-terms-agent
 PROJECT_ID=your-google-cloud-project-id \
 REGION=us-central1 \
 bash deploy/deploy_cloud_run.sh

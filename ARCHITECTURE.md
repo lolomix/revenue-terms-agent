@@ -6,7 +6,7 @@
 User goal
   -> Google Cloud Agent Builder agent
   -> Gemini planning/reasoning
-  -> Contract Revenue Radar audit tool
+  -> Revenue Terms audit tool
   -> Partner MCP memory/search layer
   -> Agent brief + fallback positions + checklist
   -> Human approval

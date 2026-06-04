@@ -10,7 +10,7 @@ Revenue Terms Agent helps a sales/ops owner review a redacted contract before le
 
 ## 0:55-1:35 — Audit Tool Call
 
-Show Agent Builder calling the Contract Revenue Radar audit tool.
+Show Agent Builder calling the Revenue Terms audit tool.
 
 Point out:
 
