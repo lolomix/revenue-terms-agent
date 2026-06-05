@@ -6,11 +6,11 @@ Implementation teams lose cash and margin when risky SOW terms are caught too la
 
 ## 0:25-0:55 — Agent Goal
 
-Revenue Terms Agent helps a sales/ops owner review a redacted contract before legal markup. It audits the agreement, retrieves approved fallback preferences from partner MCP memory, and drafts a practical review packet.
+Revenue Terms Reasoning Agent helps a sales/ops owner review a redacted contract before legal markup. It audits the agreement, retrieves approved fallback preferences from memory, and drafts a practical review packet.
 
 ## 0:55-1:35 — Audit Tool Call
 
-Show Agent Builder calling the Revenue Terms audit tool.
+Show Microsoft Foundry calling the Revenue Terms audit tool.
 
 Point out:
 
@@ -20,9 +20,9 @@ Point out:
 - priority questions,
 - fallback positions.
 
-## 1:35-2:15 — Partner MCP Memory
+## 1:35-2:15 — Memory Retrieval
 
-Show MongoDB or Elastic MCP retrieving a prior approved fallback for a similar risk type.
+Show the memory/data source retrieving a prior approved fallback for a similar risk type.
 
 Example:
 
@@ -37,4 +37,3 @@ Show the agent asking the user to approve or edit the fallback before saving it.
 ## 2:45-3:00 — Impact
 
 The final output is a review packet: findings, fallback positions, and a sales/ops checklist. The team catches revenue risk before signature and builds a reusable clause playbook.
-

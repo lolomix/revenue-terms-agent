@@ -4,10 +4,10 @@
 
 ```text
 User goal
-  -> Google Cloud Agent Builder agent
-  -> Gemini planning/reasoning
+  -> Microsoft Foundry reasoning agent
+  -> multi-step planning/reasoning
   -> Revenue Terms audit tool
-  -> Partner MCP memory/search layer
+  -> memory/data source
   -> Agent brief + fallback positions + checklist
   -> Human approval
   -> Save accepted decisions
@@ -47,9 +47,9 @@ Output:
 - `agent_brief`
 - `markdown_report`
 
-## Tool 2: Partner MCP Memory
+## Tool 2: Memory / Data Source
 
-Recommended MongoDB collections:
+Recommended memory records:
 
 - `audit_runs`
 - `clause_preferences`
@@ -73,11 +73,11 @@ Example memory record:
 
 1. Ask user for contract text and business context.
 2. Call `/audit`.
-3. Retrieve matching fallback preferences from partner MCP.
+3. Retrieve matching fallback preferences from memory/data source.
 4. Compare new findings to approved preferences.
 5. Draft fallback positions and priority questions.
 6. Ask user which positions to approve.
-7. Save approved positions back to partner MCP.
+7. Save approved positions back to the memory/data source.
 8. Return final review packet.
 
 ## Human Oversight
@@ -89,8 +89,8 @@ The agent cannot approve final legal language. It asks the user before saving pr
 Minimum viable hosted setup:
 
 - Cloud Run service for `/audit`.
-- Agent Builder agent with audit tool.
-- Partner MCP server configured for MongoDB or Elastic.
+- Microsoft Foundry agent with audit tool/action.
+- Memory/data source configured with Azure AI Search, Dataverse, SharePoint, or a visible demo memory API.
 - Public demo URL with sample contract flow.
 
-Before partner MCP wiring, the local prototype proves the workflow by reading approved memories from JSON, filtering active records by risk type and segment, and producing `memory_agent_report.md`.
+Before external memory wiring, the local prototype proves the workflow by reading approved memories from JSON, filtering active records by risk type and segment, and producing `memory_agent_report.md`.
