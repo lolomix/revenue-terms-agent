@@ -88,7 +88,7 @@ The agent cannot approve final legal language. It asks the user before saving pr
 
 Minimum viable hosted setup:
 
-- Cloud Run service for `/audit`.
+- HTTPS service for `/audit`.
 - Microsoft Foundry agent with audit tool/action.
 - Memory/data source configured with Azure AI Search, Dataverse, SharePoint, or a visible demo memory API.
 - Public demo URL with sample contract flow.

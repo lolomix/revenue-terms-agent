@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "revenue-terms-agent"
 version = "0.1.0"
-description = "Agent Builder audit tool for contract revenue-risk review and approved fallback memory."
+description = "Reasoning-agent audit tool for contract revenue-risk review and approved fallback memory."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Revenue Terms Agent" }]

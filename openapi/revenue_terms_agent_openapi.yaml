@@ -3,12 +3,12 @@ info:
   title: Revenue Terms Agent Audit API
   version: 0.1.0
   description: >
-    Revenue Terms Agent audit tool for Google Cloud Agent Builder.
+    Revenue Terms Agent audit tool for a Microsoft Foundry reasoning agent.
     The agent sends redacted contract text and receives structured
     revenue-risk findings, fallback positions, and a Markdown report.
 servers:
-  - url: https://YOUR_CLOUD_RUN_URL
-    description: Replace with the deployed Cloud Run service URL.
+  - url: https://YOUR_HOSTED_AUDIT_API_URL
+    description: Replace with the deployed HTTPS audit API URL.
 paths:
   /health:
     get:

@@ -5,28 +5,24 @@
   "repository": "https://github.com/lolomix/revenue-terms-agent",
   "project_demo_url": "https://lolomix.github.io/revenue-terms-agent/",
   "base_asset": "Revenue Terms audit engine",
-  "official_url": "https://rapid-agent.devpost.com/",
-  "deadline": "2026-06-11 14:00 PDT",
-  "recommended_partner_track": "MongoDB",
-  "alternate_partner_track": "Elastic",
+  "official_url": "https://info.microsoft.com/Agents-League-Hackathon-Registration.html",
+  "deadline": "2026-06-14 23:59 PDT",
+  "recommended_track": "Reasoning Agents",
+  "recommended_platform": "Microsoft Foundry",
   "required_external_actions": [
-    "Register on Devpost",
-    "Create Google Cloud project",
-    "Build agent in Google Cloud Agent Builder",
-    "Integrate selected partner MCP server",
+    "Register for Microsoft Agents League",
+    "Create Microsoft Foundry project",
+    "Connect the audit API as an action/tool",
+    "Configure a memory/data source",
     "Host project URL",
     "Record demo video",
-    "Submit Devpost form"
+    "Submit Microsoft Agents League project"
   ],
   "public_repo_status": "live",
   "ci_status": "passing",
   "local_files_added_june_1": [
-    "DEPLOYMENT_GUIDE.md",
     "openapi/revenue_terms_agent_openapi.yaml",
-    "deploy/cloud-run.Dockerfile",
-    "deploy/deploy_cloud_run.sh",
-    "deploy/local_smoke_test.sh",
-    "agent_builder/SYSTEM_INSTRUCTIONS.md",
-    "agent_builder/MONGODB_MCP_MEMORY_SCHEMA.md"
+    "ARCHITECTURE.md",
+    "MICROSOFT_AGENTS_LEAGUE.md"
   ]
 }

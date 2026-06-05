@@ -39,7 +39,7 @@ class AgentHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         if self.path == "/health":
-            self.write_json({"status": "ok", "service": "revenue-terms-agent", "version": "0.1.0-google-rapid-agent"})
+            self.write_json({"status": "ok", "service": "revenue-terms-agent", "version": "0.1.0-microsoft-agents-league"})
             return
         if self.path == "/risk-classes":
             classes = []
@@ -74,7 +74,7 @@ class AgentHandler(BaseHTTPRequestHandler):
                     "GET /capabilities": "this document",
                     "POST /audit": "primary: {text, filename?} -> full report + brief"
                 },
-                "submission_ready_assets": "OpenAPI schema, Agent Builder instructions, MongoDB MCP memory schema, Cloud Run Dockerfile, local smoke test, and Devpost draft"
+                "submission_ready_assets": "OpenAPI schema, Microsoft Foundry reasoning-agent guide, memory prototype, local test path, and submission draft"
             })
             return
         self.write_json(

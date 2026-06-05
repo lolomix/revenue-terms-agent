@@ -27,18 +27,14 @@ This is business-risk review, not legal advice.
 
 ```text
 src/contract_radar/        Audit engine, agent brief builder, memory prototype
-scripts/                   Local API server, CLI demo, MCP-style stdio tool
+scripts/                   Local API server, CLI demo, stdio tool
 samples/                   Redacted sample contracts, API request, memory data
 tests/                     Unit tests for audit, memory, and MCP outputs
 docs/                      GitHub Pages project demo
 openapi/                   OpenAPI tool schema for the audit action
-agent_builder/             System instructions and memory schema references
-deploy/                    Cloud Run Dockerfile, deploy script, smoke test
 ARCHITECTURE.md            Agent + tool + memory/data-source architecture
 DEVPOST_ANSWERS.md         Copy-ready submission draft
 VIDEO_SCRIPT_3_MIN.md      Demo recording plan
-DEMO_RECORDING_KIT.md      Reproducible recording commands and storyboard
-BUILD_CHECKLIST.md         Remaining implementation gates
 MICROSOFT_AGENTS_LEAGUE.md Microsoft-specific judging surface and proof checklist
 ```
 
@@ -57,12 +53,6 @@ Run the local audit API:
 python scripts/serve_agent_api.py --host 127.0.0.1 --port 8765
 ```
 
-In another terminal:
-
-```bash
-bash deploy/local_smoke_test.sh
-```
-
 Prepare demo recording outputs:
 
 ```bash
@@ -71,26 +61,20 @@ bash scripts/prepare_demo_recording.sh
 
 ## Microsoft Foundry Setup
 
-1. Deploy or host the audit API over HTTPS:
-
-```bash
-PROJECT_ID=your-cloud-project REGION=us-central1 bash deploy/deploy_cloud_run.sh
-```
-
-2. Replace `https://YOUR_CLOUD_RUN_URL` in `openapi/revenue_terms_agent_openapi.yaml` with the hosted URL.
+1. Host the audit API over HTTPS on an allowed endpoint.
+2. Replace `https://YOUR_HOSTED_AUDIT_API_URL` in `openapi/revenue_terms_agent_openapi.yaml` with the hosted URL.
 3. Import the OpenAPI file as a Microsoft Foundry action/tool where available.
-4. Use `agent_builder/SYSTEM_INSTRUCTIONS.md` as the reasoning-agent instruction block.
+4. Use `MICROSOFT_AGENTS_LEAGUE.md` and `ARCHITECTURE.md` as the reasoning-agent instruction and proof guide.
 5. Configure a visible memory/data source such as Azure AI Search, Dataverse, SharePoint, or a demo memory API.
-6. Record the demo with `DEMO_RECORDING_KIT.md` and `VIDEO_SCRIPT_3_MIN.md`.
+6. Record the demo with `VIDEO_SCRIPT_3_MIN.md`.
 
 ## Current Status
 
 Completed locally:
 
 - Audit API code and OpenAPI schema.
-- Cloud Run Dockerfile and deployment script.
-- Reasoning-agent system instructions.
-- Local approved-fallback memory schema.
+- Reasoning-agent architecture.
+- Local approved-fallback memory prototype.
 - Unit tests and local smoke-test path.
 - Public repo packaging with MIT license.
 

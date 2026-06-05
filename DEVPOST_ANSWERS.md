@@ -66,7 +66,7 @@ https://github.com/lolomix/revenue-terms-agent/tree/microsoft-agents-league-2026
 
 ## Demo Video
 
-Use `DEMO_RECORDING_KIT.md` and `VIDEO_SCRIPT_3_MIN.md`.
+Use `VIDEO_SCRIPT_3_MIN.md`.
 
 ## Impact
 
